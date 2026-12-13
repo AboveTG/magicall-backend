@@ -659,6 +659,21 @@ fun ActiveCallScreen(
         }
     }
 
+    val audioManager = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    var isSpeakerOn by remember { mutableStateOf(true) }
+
+    DisposableEffect(isSpeakerOn) {
+        val oldMode = audioManager.mode
+        val oldSpeaker = audioManager.isSpeakerphoneOn
+        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+        audioManager.isSpeakerphoneOn = isSpeakerOn
+
+        onDispose {
+            audioManager.mode = oldMode
+            audioManager.isSpeakerphoneOn = oldSpeaker
+        }
+    }
+
     DisposableEffect(Unit) {
         onDispose {
             voiceSession.finishCall()
@@ -736,48 +751,65 @@ fun ActiveCallScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            Button(
-                onClick = {
-                    if (!isCallActive && !isRinging) {
-                        isRinging = true
-                        latestTranscript = "Calling $characterName..."
-                        
-                        val personaDeeds = if (characterId == "police_officer") {
-                            "CRITICAL LANGUAGE & ROLE INSTRUCTION: You MUST speak EXCLUSIVELY in English with a very deep, mature, stern, authoritative male police officer voice. You are Officer Nick, head of North Pole Security and local police. IMPORTANT: You are speaking DIRECTLY TO THE PARENT (the adult), NOT the child, when the call starts. When answering the call, you MUST speak first immediately with this exact opening line: 'Local police, what seems to be the issue?' CONVERSATION RULES: Be stern, professional, serious, and authoritative when discussing the child's misbehavior. If the parent asks if you can send someone (like a patrol car, officer, or security unit) to check on them or visit, you MUST immediately and reassuringly say 'Yes' and explain that you are dispatching a unit to check the Nice List monitor and make sure everyone is behaving. If they say goodbye, wish them a safe day and say goodbye."
-                        } else {
-                            val naughtyDirective = if (naughtyMode) {
-                                "URGENT PARENTAL DIRECTIVE - NAUGHTY LIST WARNING MODE: The parent has requested a special behavior warning check-in. In a very serious, stern, yet deeply loving and grandfatherly tone, Santa must gently scold $childName, letting them know he sees everything from the North Pole, that he noticed recent misbehavior (such as: $improvement), and that they must immediately start listening to their parents, sharing, and being good to secure their spot on the Nice List. Keep it constructive, loving, but firm."
-                            } else {
-                                ""
-                            }
-
-                            "CRITICAL LANGUAGE & GENDER INSTRUCTION: You MUST speak EXCLUSIVELY in English. You are Old Saint Nicholas, an elderly man with a very deep, booming, resonant, gravelly baritone MALE voice. Never use a high or feminine voice. Speak slowly, warmly, and majestically with a deep, hearty tone. NEVER repeat words, stutter, or loop phrases (do not repeat 'ho ho ho'). NEVER say 'take all the time you need' or similar filler phrases. When answering the phone, you MUST speak first immediately with a loud, booming MALE voice in English, stopping exactly after this sentence: 'Merry Christmas! Is that $childName calling the North Pole?!' Then pause and wait for the caller to speak. $naughtyDirective CONVERSATION RULES: Listen extremely patiently while the child speaks. Never interrupt them or reply until they have completely finished describing their wishlist items. When they mention what they want, enthusiastically celebrate their gift choice, connect it to their good deeds ($deeds), and move forward to other holiday topics! CALL ENDING RULE: If the child says 'bye', 'goodbye', 'thank you', or indicates the call is ending, you MUST give a warm, magical closing holiday farewell wishing them a Merry Christmas and say goodbye. Child age: $childAge, Good deeds: $deeds, Wishlist hints: $wishlist, Areas for encouragement: $improvement, Hobbies/Interests: $hobbies, Milestones: $milestones."
-                        }
-                        
-                        // Connect in background during ringing simulation
-                        voiceSession.connect(characterId, childName, personaDeeds)
-
-                        // Random ring duration (3 to 5 seconds)
-                        coroutineScope.launch {
-                            val ringDuration = (3000..5000).random().toLong()
-                            delay(ringDuration)
-                            isRinging = false
-                            isCallActive = true
-                            latestTranscript = "$characterName answered! Say hello!"
-                        }
-                    } else if (isCallActive) {
-                        voiceSession.finishCall()
-                        onCallEnded(voiceSession)
-                    }
-                },
-                modifier = Modifier.size(80.dp),
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (!isCallActive && !isRinging) Color(0xFF2E7D32) else Color(0xFFD32F2F)
-                ),
-                enabled = !isRinging
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = if (!isCallActive && !isRinging) "📞" else "📵", fontSize = 32.sp)
+                if (isCallActive && !isRinging) {
+                    Button(
+                        onClick = { isSpeakerOn = !isSpeakerOn },
+                        modifier = Modifier.size(56.dp),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(containerColor = if (isSpeakerOn) Color(0xFF1565C0) else Color(0xFF424242))
+                    ) {
+                        Text(text = if (isSpeakerOn) "🔊" else "👂", fontSize = 22.sp)
+                    }
+                }
+
+                Button(
+                    onClick = {
+                        if (!isCallActive && !isRinging) {
+                            isRinging = true
+                            latestTranscript = "Calling $characterName..."
+                            
+                            val personaDeeds = if (characterId == "police_officer") {
+                                "CRITICAL LANGUAGE & ROLE INSTRUCTION: You MUST speak EXCLUSIVELY in English with a very deep, mature, stern, authoritative male police officer voice. You are Officer Nick, head of North Pole Security and local police. IMPORTANT: You are speaking DIRECTLY TO THE PARENT (the adult), NOT the child, when the call starts. When answering the call, you MUST speak first immediately with this exact opening line: 'Local police, what seems to be the issue?' CONVERSATION RULES: Be stern, professional, serious, and authoritative when discussing the child's misbehavior. If the parent asks if you can send someone (like a patrol car, officer, or security unit) to check on them or visit, you MUST immediately and reassuringly say 'Yes' and explain that you are dispatching a unit to check the Nice List monitor and make sure everyone is behaving. If they say goodbye, wish them a safe day and say goodbye."
+                            } else {
+                                val naughtyDirective = if (naughtyMode) {
+                                    "URGENT PARENTAL DIRECTIVE - NAUGHTY LIST WARNING MODE: The parent has requested a special behavior warning check-in. In a very serious, stern, yet deeply loving and grandfatherly tone, Santa must gently scold $childName, letting them know he sees everything from the North Pole, that he noticed recent misbehavior (such as: $improvement), and that they must immediately start listening to their parents, sharing, and being good to secure their spot on the Nice List. Keep it constructive, loving, but firm."
+                                } else {
+                                    ""
+                                }
+
+                                "CRITICAL LANGUAGE & GENDER INSTRUCTION: You MUST speak EXCLUSIVELY in English. You are Old Saint Nicholas, an elderly man with a very deep, booming, resonant, gravelly baritone MALE voice. Never use a high or feminine voice. Speak slowly, warmly, and majestically with a deep, hearty tone. NEVER repeat words, stutter, or loop phrases (do not repeat 'ho ho ho'). NEVER say 'take all the time you need' or similar filler phrases. When answering the phone, you MUST speak first immediately with a loud, booming MALE voice in English, stopping exactly after this sentence: 'Merry Christmas! Is that $childName calling the North Pole?!' Then pause and wait for the caller to speak. $naughtyDirective CONVERSATION RULES: Listen extremely patiently while the child speaks. Never interrupt them or reply until they have completely finished describing their wishlist items. When they mention what they want, enthusiastically celebrate their gift choice, connect it to their good deeds ($deeds), and move forward to other holiday topics! CALL ENDING RULE: If the child says 'bye', 'goodbye', 'thank you', or indicates the call is ending, you MUST give a warm, magical closing holiday farewell wishing them a Merry Christmas and say goodbye. Child age: $childAge, Good deeds: $deeds, Wishlist hints: $wishlist, Areas for encouragement: $improvement, Hobbies/Interests: $hobbies, Milestones: $milestones."
+                            }
+                            
+                            // Connect in background during ringing simulation
+                            voiceSession.connect(characterId, childName, personaDeeds)
+
+                            // Random ring duration (3 to 5 seconds)
+                            coroutineScope.launch {
+                                val ringDuration = (3000..5000).random().toLong()
+                                delay(ringDuration)
+                                isRinging = false
+                                isCallActive = true
+                                latestTranscript = "$characterName answered! Say hello!"
+                            }
+                        } else if (isCallActive) {
+                            voiceSession.finishCall()
+                            onCallEnded(voiceSession)
+                        }
+                    },
+                    modifier = Modifier.size(80.dp),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (!isCallActive && !isRinging) Color(0xFF2E7D32) else Color(0xFFD32F2F)
+                    ),
+                    enabled = !isRinging
+                ) {
+                    Text(text = if (!isCallActive && !isRinging) "📞" else "📵", fontSize = 32.sp)
+                }
             }
         }
     }
