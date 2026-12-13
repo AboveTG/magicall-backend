@@ -1,0 +1,122 @@
+---------------------------- PROCESS STARTED (15162) for package com.gts.magicall ----------------------------
+2026-10-25 12:26:23.775 15162-15162 om.gts.magicall         com.gts.magicall                     I  Using generational CollectorTypeCMC GC.
+2026-10-25 12:26:23.782 15162-15162 nativeloader            com.gts.magicall                     D  Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+2026-10-25 12:26:23.798 15162-15162 re-initialized>         com.gts.magicall                     W  type=1400 audit(0.0:34121): avc:  granted  { execute } for  path="/data/data/com.gts.magicall/code_cache/startup_agents/5f6d8015-agent.so" dev="dm-58" ino=1719190 scontext=u:r:untrusted_app:s0:c194,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c194,c256,c512,c768 tclass=file app=com.gts.magicall
+2026-10-25 12:26:23.809 15162-15162 nativeloader            com.gts.magicall                     D  Load /data/user/0/com.gts.magicall/code_cache/startup_agents/5f6d8015-agent.so using system ns (caller=<unknown>): ok
+2026-10-25 12:26:23.816 15162-15162 om.gts.magicall         com.gts.magicall                     W  hiddenapi: DexFile /data/data/com.gts.magicall/code_cache/.studio/instruments-6c1710de.jar is in boot class path but is not in a known location
+2026-10-25 12:26:23.941 15162-15162 om.gts.magicall         com.gts.magicall                     W  Redefining intrinsic method java.lang.Thread java.lang.Thread.currentThread(). This may cause the unexpected use of the original definition of java.lang.Thread java.lang.Thread.currentThread()in methods that have already been compiled.
+2026-10-25 12:26:23.941 15162-15162 om.gts.magicall         com.gts.magicall                     W  Redefining intrinsic method boolean java.lang.Thread.interrupted(). This may cause the unexpected use of the original definition of boolean java.lang.Thread.interrupted()in methods that have already been compiled.
+2026-10-25 12:26:23.958 15162-15162 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+2026-10-25 12:26:23.958 15162-15162 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+2026-10-25 12:26:23.958 15162-15162 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+2026-10-25 12:26:23.971 15162-15162 om.gts.magicall         com.gts.magicall                     W  ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system_ext/framework/androidx.window.extensions.jar*2487468184]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3308117133]} | PCL[/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes3.dex*1889868101:/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes4.dex*3018836688:/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes6.dex*3786529193]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system_ext/framework/androidx.window.extensions.jar*2487468184]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3308117133]})
+2026-10-25 12:26:24.027 15162-15162 nativeloader            com.gts.magicall                     D  Configuring clns-9 for other apk /data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/lib/arm64:/data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.gts.magicall
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V  Currently set values for:
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V    angle_gl_driver_selection_pkgs=[]
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V    angle_gl_driver_selection_values=[]
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V  com.gts.magicall is not listed in per-application setting
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V  ANGLE allowlist from config: 
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V  com.gts.magicall is not listed in ANGLE allowlist or settings, returning default
+2026-10-25 12:26:24.039 15162-15162 GraphicsEnvironment     com.gts.magicall                     V  Neither updatable production driver nor prerelease driver is supported.
+2026-10-25 12:26:24.059 15162-15162 Typeface                com.gts.magicall                     I  updateThemeFont new=RobotoSlab-Regular;old=sans-serif;new=RobotoSlab-Stacked;old=
+2026-10-25 12:26:24.063 15162-15181 DisplayManager          com.gts.magicall                     I  Choreographer implicitly registered for the refresh rate.
+2026-10-25 12:26:24.066 15162-15181 AdrenoGLES-0            com.gts.magicall                     I  QUALCOMM build                   : 0c393b63cf, I94e2bd5684
+                                                                                                    Build Date                       : 05/02/25
+                                                                                                    OpenGL ES Shader Compiler Version: EV031.36.08.33
+                                                                                                    Local Branch                     : 
+                                                                                                    Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.1.0.R1.11.00.00.816.269
+                                                                                                    Remote Branch                    : NONE
+                                                                                                    Reconstruct Branch               : NOTHING
+2026-10-25 12:26:24.066 15162-15181 AdrenoGLES-0            com.gts.magicall                     I  Build Config                     : S P 12.1.1 AArch64
+2026-10-25 12:26:24.066 15162-15181 AdrenoGLES-0            com.gts.magicall                     I  Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+2026-10-25 12:26:24.066 15162-15181 AdrenoGLES-0            com.gts.magicall                     I  Driver Version                   : 0615.98
+2026-10-25 12:26:24.069 15162-15181 AdrenoGLES-0            com.gts.magicall                     I  PFP: 0x01710181, ME: 0x00000000
+2026-10-25 12:26:24.077 15162-15162 ashmem                  com.gts.magicall                     E  Pinning is deprecated since Android Q. Please use trim or other methods.
+2026-10-25 12:26:24.088 15162-15181 HWUI                    com.gts.magicall                     I  setGrContext nullptr-->validptr
+2026-10-25 12:26:24.097 15162-15162 DesktopModeFlags        com.gts.magicall                     D  Toggle override initialized to: OVERRIDE_UNSET
+2026-10-25 12:26:24.211 15162-15162 om.gts.magicall         com.gts.magicall                     I  hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app, TargetSdkVersion=37) using reflection: allowed
+2026-10-25 12:26:24.489 15162-15162 InsetsController        com.gts.magicall                     D  hide(ime(), fromIme=false)
+2026-10-25 12:26:24.489 15162-15162 ImeTracker              com.gts.magicall                     I  com.gts.magicall:a5168c7d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+2026-10-25 12:26:24.596 15162-15167 om.gts.magicall         com.gts.magicall                     I  Compiler allocated 5493KB to compile void android.view.ViewRootImpl.performTraversals()
+2026-10-25 12:26:26.967 15162-15162 om.gts.magicall         com.gts.magicall                     W  Unable to open libdolphin.so: dlopen failed: library "libdolphin.so" not found.
+2026-10-25 12:26:27.019 15162-15162 AudioSystem             com.gts.magicall                     D  onNewService: media.audio_policy service obtained 0xb4000075f9174ee0
+2026-10-25 12:26:27.019 15162-15162 AudioSystem             com.gts.magicall                     D  getService: checking for service media.audio_policy: 0xb4000075f9174ee0
+2026-10-25 12:26:27.020 15162-15162 AudioSystem             com.gts.magicall                     D  onNewServiceWithAdapter: media.audio_flinger service obtained 0xb4000076f91576f0
+2026-10-25 12:26:27.022 15162-15162 AudioSystem             com.gts.magicall                     D  getService: checking for service media.audio_flinger: 0xb4000075f9175340
+2026-10-25 12:26:27.023 15162-15162 AudioTrack              com.gts.magicall                     D  The audio hal latency is 109
+2026-10-25 12:26:30.027 15162-15294 ProfileInstaller        com.gts.magicall                     D  Installing profile for com.gts.magicall
+2026-10-25 12:26:33.341 15162-15237 AndroidRuntime          com.gts.magicall                     E  FATAL EXCEPTION: DefaultDispatcher-worker-1 (Fix with AI)
+                                                                                                    Process: com.gts.magicall, PID: 15162
+                                                                                                    org.json.JSONException: Value <!DOCTYPE of type java.lang.String cannot be converted to JSONObject
+                                                                                                    	at org.json.JSON.typeMismatch(JSON.java:112)
+                                                                                                    	at org.json.JSONObject.<init>(JSONObject.java:172)
+                                                                                                    	at org.json.JSONObject.<init>(JSONObject.java:185)
+                                                                                                    	at com.gts.magicall.network.SessionApiClient.submitPostCallReport(SessionApiClient.kt:110)
+                                                                                                    	at com.gts.magicall.MainActivityKt$MagiCallNavHost$3$1$1.invokeSuspend(MainActivity.kt:137)
+                                                                                                    	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+                                                                                                    	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+                                                                                                    	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+                                                                                                    	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+                                                                                                    	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+                                                                                                    	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+                                                                                                    	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+                                                                                                    	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+                                                                                                    	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@3292f44, Dispatchers.IO]
+2026-10-25 12:26:33.364 15162-15237 Process                 com.gts.magicall                     I  Sending signal. PID: 15162 SIG: 9
+---------------------------- PROCESS ENDED (15162) for package com.gts.magicall ----------------------------
+2026-10-25 12:26:33.382  2503-3031  InputDispatcher         system_server                        E  channel '90d3bf com.gts.magicall/com.gts.magicall.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+---------------------------- PROCESS STARTED (15779) for package com.gts.magicall ----------------------------
+2026-10-25 12:31:48.524 15779-15779 om.gts.magicall         com.gts.magicall                     I  Using generational CollectorTypeCMC GC.
+2026-10-25 12:31:48.531 15779-15779 nativeloader            com.gts.magicall                     D  Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+2026-10-25 12:31:48.550 15779-15779 re-initialized>         com.gts.magicall                     W  type=1400 audit(0.0:34135): avc:  granted  { execute } for  path="/data/data/com.gts.magicall/code_cache/startup_agents/5f6d8015-agent.so" dev="dm-58" ino=1719190 scontext=u:r:untrusted_app:s0:c194,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c194,c256,c512,c768 tclass=file app=com.gts.magicall
+2026-10-25 12:31:48.557 15779-15779 nativeloader            com.gts.magicall                     D  Load /data/user/0/com.gts.magicall/code_cache/startup_agents/5f6d8015-agent.so using system ns (caller=<unknown>): ok
+2026-10-25 12:31:48.564 15779-15779 om.gts.magicall         com.gts.magicall                     W  hiddenapi: DexFile /data/data/com.gts.magicall/code_cache/.studio/instruments-6c1710de.jar is in boot class path but is not in a known location
+2026-10-25 12:31:48.704 15779-15779 om.gts.magicall         com.gts.magicall                     W  Redefining intrinsic method java.lang.Thread java.lang.Thread.currentThread(). This may cause the unexpected use of the original definition of java.lang.Thread java.lang.Thread.currentThread()in methods that have already been compiled.
+2026-10-25 12:31:48.704 15779-15779 om.gts.magicall         com.gts.magicall                     W  Redefining intrinsic method boolean java.lang.Thread.interrupted(). This may cause the unexpected use of the original definition of boolean java.lang.Thread.interrupted()in methods that have already been compiled.
+2026-10-25 12:31:48.722 15779-15779 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+2026-10-25 12:31:48.722 15779-15779 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+2026-10-25 12:31:48.722 15779-15779 ApplicationLoaders      com.gts.magicall                     D  Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+2026-10-25 12:31:48.729 15779-15779 om.gts.magicall         com.gts.magicall                     W  ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system_ext/framework/androidx.window.extensions.jar*2487468184]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3308117133]} | PCL[/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes3.dex*1889868101:/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes4.dex*2333840511:/data/data/com.gts.magicall/code_cache/.overlay/base.apk/classes6.dex*3786529193]{PCL[/system/framework/org.apache.http.legacy.jar*4247870504]#PCL[/system_ext/framework/androidx.window.extensions.jar*2487468184]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3308117133]})
+2026-10-25 12:31:48.732 15779-15779 nativeloader            com.gts.magicall                     D  Configuring clns-9 for other apk /data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/lib/arm64:/data/app/~~CZpmQ7Ex3yzduzPaBi5rpA==/com.gts.magicall-Uu4wfnYWuZ-5wwXeF1ayGA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.gts.magicall
+2026-10-25 12:31:48.743 15779-15779 GraphicsEnvironment     com.gts.magicall                     V  Currently set values for:
+2026-10-25 12:31:48.743 15779-15779 GraphicsEnvironment     com.gts.magicall                     V    angle_gl_driver_selection_pkgs=[]
+2026-10-25 12:31:48.743 15779-15779 GraphicsEnvironment     com.gts.magicall                     V    angle_gl_driver_selection_values=[]
+2026-10-25 12:31:48.743 15779-15779 GraphicsEnvironment     com.gts.magicall                     V  com.gts.magicall is not listed in per-application setting
+2026-10-25 12:31:48.743 15779-15779 GraphicsEnvironment     com.gts.magicall                     V  ANGLE allowlist from config: 
+2026-10-25 12:31:48.744 15779-15779 GraphicsEnvironment     com.gts.magicall                     V  com.gts.magicall is not listed in ANGLE allowlist or settings, returning default
+2026-10-25 12:31:48.744 15779-15779 GraphicsEnvironment     com.gts.magicall                     V  Neither updatable production driver nor prerelease driver is supported.
+2026-10-25 12:31:48.763 15779-15779 Typeface                com.gts.magicall                     I  updateThemeFont new=RobotoSlab-Regular;old=sans-serif;new=RobotoSlab-Stacked;old=
+2026-10-25 12:31:48.766 15779-15794 DisplayManager          com.gts.magicall                     I  Choreographer implicitly registered for the refresh rate.
+2026-10-25 12:31:48.770 15779-15794 AdrenoGLES-0            com.gts.magicall                     I  QUALCOMM build                   : 0c393b63cf, I94e2bd5684
+                                                                                                    Build Date                       : 05/02/25
+                                                                                                    OpenGL ES Shader Compiler Version: EV031.36.08.33
+                                                                                                    Local Branch                     : 
+                                                                                                    Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.1.0.R1.11.00.00.816.269
+                                                                                                    Remote Branch                    : NONE
+                                                                                                    Reconstruct Branch               : NOTHING
+2026-10-25 12:31:48.770 15779-15794 AdrenoGLES-0            com.gts.magicall                     I  Build Config                     : S P 12.1.1 AArch64
+2026-10-25 12:31:48.770 15779-15794 AdrenoGLES-0            com.gts.magicall                     I  Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+2026-10-25 12:31:48.770 15779-15794 AdrenoGLES-0            com.gts.magicall                     I  Driver Version                   : 0615.98
+2026-10-25 12:31:48.775 15779-15794 AdrenoGLES-0            com.gts.magicall                     I  PFP: 0x01710181, ME: 0x00000000
+2026-10-25 12:31:48.782 15779-15779 ashmem                  com.gts.magicall                     E  Pinning is deprecated since Android Q. Please use trim or other methods.
+2026-10-25 12:31:48.790 15779-15794 HWUI                    com.gts.magicall                     I  setGrContext nullptr-->validptr
+2026-10-25 12:31:48.803 15779-15779 DesktopModeFlags        com.gts.magicall                     D  Toggle override initialized to: OVERRIDE_UNSET
+2026-10-25 12:31:48.930 15779-15779 om.gts.magicall         com.gts.magicall                     I  hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app, TargetSdkVersion=37) using reflection: allowed
+2026-10-25 12:31:49.181 15779-15779 Choreographer           com.gts.magicall                     I  Skipped 34 frames!  The application may be doing too much work on its main thread.
+2026-10-25 12:31:49.290 15779-15779 InsetsController        com.gts.magicall                     D  hide(ime(), fromIme=false)
+2026-10-25 12:31:49.291 15779-15779 ImeTracker              com.gts.magicall                     I  com.gts.magicall:c0597425: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+2026-10-25 12:31:49.454 15779-15783 om.gts.magicall         com.gts.magicall                     I  Compiler allocated 5493KB to compile void android.view.ViewRootImpl.performTraversals()
+2026-10-25 12:31:50.559 15779-15779 om.gts.magicall         com.gts.magicall                     W  Unable to open libdolphin.so: dlopen failed: library "libdolphin.so" not found.
+2026-10-25 12:31:50.633 15779-15779 AudioSystem             com.gts.magicall                     D  onNewService: media.audio_policy service obtained 0xb4000075f9174760
+2026-10-25 12:31:50.633 15779-15779 AudioSystem             com.gts.magicall                     D  getService: checking for service media.audio_policy: 0xb4000075f9174760
+2026-10-25 12:31:50.634 15779-15779 AudioSystem             com.gts.magicall                     D  onNewServiceWithAdapter: media.audio_flinger service obtained 0xb4000076f91653d0
+2026-10-25 12:31:50.634 15779-15779 AudioSystem             com.gts.magicall                     D  getService: checking for service media.audio_flinger: 0xb4000075f9173bd0
+2026-10-25 12:31:50.643 15779-15779 AudioTrack              com.gts.magicall                     D  The audio hal latency is 109
+2026-10-25 12:31:54.236 15779-15832 ProfileInstaller        com.gts.magicall                     D  Installing profile for com.gts.magicall
+2026-10-25 12:32:01.134 15779-15779 VRI[MainActivity]       com.gts.magicall                     D  visibilityChanged oldVisibility=true newVisibility=false
+2026-10-25 12:32:01.145 15779-15794 Surface                 com.gts.magicall                     D  Surface::disconnect
+2026-10-25 12:32:01.145 15779-15794 BufferQueueProducer     com.gts.magicall                     D  [com.gts.magicall/com.gts.magicall.MainActivity#8634(BLAST Consumer)pid:15779](id:3da300000000,api:1,p:15779,c:15779) disconnect: api 1
+2026-10-25 12:32:01.162 15779-15794 HWUI                    com.gts.magicall                     I  setGrContext validptr-->nullptr
+2026-10-25 12:32:01.215 15779-15779 WindowOnBackDispatcher  com.gts.magicall                     W  sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@981da41
+2026-10-25 12:32:01.222 15779-15779 ViewRootImpl            com.gts.magicall                     D  Skipping stats log for color mode
+---------------------------- PROCESS ENDED (15779) for package com.gts.magicall ----------------------------

@@ -1,0 +1,43 @@
+Please review and verify the Replit backend implementation for MagiCall (https://MagiCall-AI.replit.app) to ensure 100% compatibility with the Android client and the following operational requirements:
+1.
+Gemini Live Audio WebSocket (wss://MagiCall-AI.replit.app/api/chat/voice/live):
+◦
+Connection & Handshake: Must accept incoming WebSocket upgrades and correctly return HTTP 101 Switching Protocols.
+◦
+Start Payload: Parse {"type":"start", "characterId":"santa", "childName":"...", "childDeeds":"..."}.
+▪
+Ensure Santa is mapped to primary voice Gacrux (mature, warm) with fallback Algenib (gravelly).
+▪
+Incorporate childDeeds into Santa's system instructions so he warmly and enthusiastically asks the child what they want for Christmas, listens closely to their wishlist, and chats about their good deeds.
+◦
+Ready Event: Respond with {"type":"ready", "voiceName":"...", "voiceTone":"...", "fallbackUsed":false, "formats":{...}} before expecting or streaming audio.
+◦
+Audio Streaming & Turns: Stream binary 24kHz PCM16 mono output audio and send {"type":"transcript", "role":"...", "text":"...", "finished":true} followed by {"type":"turn_complete"} upon finishing a response. Support {"type":"audio_end"} and {"type":"end"}.
+2.
+Stripe Checkout (POST /api/payment/checkout):
+◦
+Accept {"parentEmail":"parent@example.com"}.
+◦
+Create a one-time 1.50 USD (150 cents) test-mode Stripe Checkout Session with tax category txcd_10701411.
+◦
+Return HTTP 201 with {"checkoutUrl":"https://...","checkoutSessionId":"cs_test_...","livemode":false,"amount":150,"currency":"usd"}.
+3.
+Post-Call Report & Wishlist Processing (POST /api/santa/process-session):
+◦
+Verify that checkoutSessionId is paid, valid ($1.50), and matches parent_email.
+◦
+Use Gemini to analyze the transcripts array (capturing the child's exact wishlist items and behavior).
+◦
+Email the parent with:
+▪
+Email Body (HTML): Official North Pole Certificate with a two-sentence proclamation.
+▪
+Attachment: SECRET_NORTH_POLE_WISHLIST.txt containing the raw parsed wishlist and behavior breakdown.
+◦
+Return HTTP 200 with {"status":"processed","dispatchId":"NP-...","checkoutSessionId":"..."}.
+4.
+Durable Recovery Status (POST /api/santa/report-status):
+◦
+Accept {"checkoutSessionId":"cs_test_...","parent_email":"parent@example.com"} (or via Authorization: Bearer <REPORT_OPS_TOKEN>).
+◦
+Return status (not_started, processing, sending, retryable, failed, completed) along with retryAfterSeconds and dispatchId when completed.

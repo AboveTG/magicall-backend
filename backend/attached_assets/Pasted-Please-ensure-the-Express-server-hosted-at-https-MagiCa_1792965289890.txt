@@ -1,0 +1,41 @@
+Please ensure the Express server hosted at https://MagiCall-AI.replit.app fully implements and supports the following endpoints as defined in the MagiCall API contract:
+1.
+Gemini Live Audio WebSocket Endpoint (wss://MagiCall-AI.replit.app/api/chat/voice/live):
+◦
+Accept WebSocket upgrade requests (returning HTTP 101).
+◦
+Handle incoming JSON {"type": "start", "characterId": "...", "childName": "...", "childDeeds": "..."}.
+◦
+Bind to the correct character voice (santa → Gacrux/Algenib, tooth_fairy → Aoede/Despina, easter_bunny → Puck/Laomedeia) and reply with a ready JSON message confirming voice selection.
+◦
+Stream binary 16kHz PCM16 mono audio from client, process turns, respond with transcript JSON messages, binary 24kHz PCM16 audio chunks, and turn_complete.
+◦
+Handle {"type": "audio_end"} and {"type": "end"} gracefully.
+2.
+Stripe Checkout Endpoint (POST /api/payment/checkout):
+◦
+Accept {"parentEmail": "..."}.
+◦
+Create a one-time test-mode 1.50 USD (150 cents) Stripe Checkout Session.
+◦
+Return HTTP 201 with {"checkoutUrl": "...", "checkoutSessionId": "cs_test_..."}.
+3.
+Post-Call Report Processing (POST /api/santa/process-session):
+◦
+Verify that checkoutSessionId is paid, valid ($1.50), and matches parent_email.
+◦
+Process transcripts using Gemini to generate the HTML Official North Pole Certificate (for email body) and SECRET_NORTH_POLE_WISHLIST.txt (as file attachment).
+◦
+Return HTTP 200 with {"status": "processed", "dispatchId": "NP-...", "checkoutSessionId": "..."}.
+4.
+Durable Recovery & Status (POST /api/santa/report-status):
+◦
+Support report status checks using {"checkoutSessionId": "...", "parent_email": "..."} (and operator token lookup via Authorization: Bearer <REPORT_OPS_TOKEN>).
+◦
+Return statuses: not_started, processing, sending, retryable (with retryAfterSeconds), failed, and completed (with dispatchId).
+5.
+Operator Health (GET /api/santa/ops/report-health):
+◦
+Secure via REPORT_OPS_TOKEN Secret (HTTP 401 if invalid, HTTP 503 if unconfigured).
+◦
+Return aggregate counts and bounded session list.

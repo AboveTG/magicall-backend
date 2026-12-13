@@ -1,0 +1,192 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: payment
+    description: Parent report checkout
+  - name: santa
+    description: Post-call parent reports
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /payment/checkout:
+    post:
+      operationId: createReportCheckout
+      tags: [payment]
+      summary: Create the fixed-price parent report checkout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportCheckoutInput"
+      responses:
+        "201":
+          description: Stripe Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportCheckout"
+  /payment/return:
+    get:
+      operationId: verifyReportCheckout
+      tags: [payment]
+      summary: Verify a completed checkout and return to the app
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: "^cs_"
+      responses:
+        "200":
+          description: Payment verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentReturn"
+        "303":
+          description: Redirect to the configured parent app return URL
+  /payment/cancel:
+    get:
+      operationId: cancelReportCheckout
+      tags: [payment]
+      summary: Return a checkout cancellation message
+      responses:
+        "200":
+          description: Checkout was cancelled
+          content:
+            text/plain:
+              schema:
+                type: string
+  /santa/process-session:
+    post:
+      operationId: processSantaSession
+      tags: [santa]
+      summary: Verify payment and email the post-call report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParentSessionReportInput"
+      responses:
+        "200":
+          description: Report processed and sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessedParentReport"
+        "402":
+          description: A matching completed payment is required
+        "409":
+          description: The paid checkout session is already processing
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ReportCheckoutInput:
+      type: object
+      properties:
+        parentEmail:
+          type: string
+          format: email
+          maxLength: 254
+      required: [parentEmail]
+    ReportCheckout:
+      type: object
+      properties:
+        checkoutUrl:
+          type: string
+          format: uri
+        checkoutSessionId:
+          type: string
+        amount:
+          type: integer
+          const: 150
+        currency:
+          type: string
+          const: usd
+      required: [checkoutUrl, checkoutSessionId, amount, currency]
+    PaymentReturn:
+      type: object
+      properties:
+        status:
+          type: string
+          const: paid
+        checkoutSessionId:
+          type: string
+        message:
+          type: string
+      required: [status, checkoutSessionId, message]
+    TranscriptItem:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [child, santa]
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required: [role, text]
+    ParentSessionReportInput:
+      type: object
+      properties:
+        parentEmail:
+          type: string
+          format: email
+          maxLength: 254
+        childName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        childAge:
+          type: integer
+          minimum: 0
+          maximum: 18
+        checkoutSessionId:
+          type: string
+          pattern: "^cs_"
+        transcripts:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: "#/components/schemas/TranscriptItem"
+      required: [parentEmail, childName, childAge, checkoutSessionId, transcripts]
+    ProcessedParentReport:
+      type: object
+      properties:
+        status:
+          type: string
+          const: processed
+        dispatchId:
+          type: string
+      required: [status, dispatchId]
+

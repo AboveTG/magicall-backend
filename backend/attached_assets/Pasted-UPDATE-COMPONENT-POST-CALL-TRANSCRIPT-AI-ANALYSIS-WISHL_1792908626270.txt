@@ -1,0 +1,23 @@
+UPDATE COMPONENT: POST-CALL TRANSCRIPT AI ANALYSIS, WISHLIST ATTACHMENT, AND MONETIZATION
+
+1. PAYMENT GATEWAY INTEGRATION
+- Install the 'stripe' dependency in package.json.
+- Configure a new route: POST /api/payment/checkout
+- This endpoint must accept parentEmail and return a Stripe Checkout Session URL or PaymentIntent configured for a fixed single charge of $1.50 USD.
+
+2. AI TRANSCRIPT ANALYSIS ENGINE
+- Update the post-call route to: POST /api/santa/process-session
+- This endpoint must accept the full array of text transcripts from the completed call session, along with the parent's email.
+- Securely verify that the $1.50 payment was completed successfully before processing.
+- Once verified, pass the raw text conversation history into Gemini 2.5 Flash using a specialized analytical system prompt:
+  "You are Santa's Head Archivist Elf. Analyze this conversation between Santa and a child. 
+   Extract two distinct intelligence datasets:
+   Dataset A (The Proclamation): A warm, 2-sentence summary of the child's good deeds mentioned during the call.
+   Dataset B (The Secret Parent Wishlist): An itemized list of every toy, interest, or gift hint the child mentioned wanting. Group them by category. Include a brief behavioral note for the parent on what the child seemed most excited about."
+
+3. SEPARATED EMAIL ARCHITECTURE (WITH ATTACHMENT)
+- Modify the Nodemailer email delivery function to split the delivery into two separate experiences:
+  * Part 1 (Inline HTML): The main email body must render the gorgeous, printable 'Official North Pole Certificate' with the child's name and the Dataset A proclamation.
+  * Part 2 (Separate Attachment File): The itemized Dataset B (Wishlist & Parent Intelligence Report) must be generated as a separate text file or markdown document named 'SECRET_NORTH_POLE_WISHLIST.txt' or '.pdf' and cleanly attached to the email object under the Nodemailer 'attachments' array. This keeps the magic alive for the child looking at the screen, while giving the raw shopping list safely to the parent.
+
+Please update server.ts to include the Stripe webhooks/payment placeholders, build out the separate email attachment pipeline, and update the markdown documentation to show how the Android app hands off the final transcript array.

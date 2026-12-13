@@ -1,0 +1,7 @@
+- [App name](app-name.md) — the product is called MagiCall.
+- [Stripe checkout](stripe-checkout.md) — preserve direct Managed Payments checkout and the user-approved report tax category.
+- [Gemini report model](gemini-report-model.md) — use Gemini 3.8 Flash for post-call analysis.
+- [Gemini Live character voices](gemini-live-voice.md) — keep explicit, distinct per-character voices and never fall back to Gemini's default voice.
+- [Paid report idempotency](paid-report-idempotency.md) — SMTP cannot share a database transaction, so persist send state before delivery and suppress ambiguous resends.
+- [Database type declarations](db-type-declarations.md) — rebuild the referenced database package when its schema source and API types disagree.
+- [Report operations visibility](report-ops-visibility.md) — protect operator report-health access with a dedicated token and expose no family or transcript data.
