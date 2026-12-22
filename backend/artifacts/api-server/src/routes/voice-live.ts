@@ -12,7 +12,7 @@ import {
 } from "../lib/voice-characters";
 
 const LIVE_PATH = "/api/chat/voice/live";
-const LIVE_MODEL = "gemini-3.8-live";
+const LIVE_MODEL = "gemini-2.0-flash-exp";
 const INPUT_SAMPLE_RATE = 16_000;
 const MAX_SESSION_MS = 5 * 60 * 1_000;
 const MAX_INPUT_BYTES = 18 * 1024 * 1024;
